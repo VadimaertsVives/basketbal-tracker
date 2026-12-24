@@ -54,3 +54,29 @@ def voeg_wedstrijd_toe(datum, tegenstander_id, punten, assists, rebounds):
         (datum.strftime("%Y-%m-%d"), tegenstander_id, punten, assists, rebounds))
     conn.commit()
     conn.close()
+
+
+def haal_tegenstanders():
+    conn = sqlite3.connect(settings.DB_PAD)
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, naam FROM tegenstanders")
+    rows = cursor.fetchall()
+    conn.close()
+    return {row[0]: Tegenstander(*row) for row in rows}
+
+
+def haal_wedstrijden():
+    tegenstanders = haal_tegenstanders()
+    conn = sqlite3.connect(settings.DB_PAD)
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, datum, tegenstander_id, punten, assists, rebounds "
+                   "FROM wedstrijden ORDER BY datum")
+    rows = cursor.fetchall()
+    conn.close()
+
+    wedstrijden = []
+    for id, datum, tegenstander_id, punten, assists, rebounds in rows:
+        datum = datetime.strptime(datum, "%Y-%m-%d").date()
+        wedstrijden.append(Wedstrijd(id, datum, tegenstanders[tegenstander_id],
+                                     punten, assists, rebounds))
+    return wedstrijden

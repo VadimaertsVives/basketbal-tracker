@@ -44,19 +44,40 @@ def toevoegen():
     print("Wedstrijd opgeslagen.")
 
 
+def toon_gemiddeldes():
+    wedstrijden = database.haal_wedstrijden()
+    if not wedstrijden:
+        print("Nog geen wedstrijden.")
+        return
+
+    punten, assists, rebounds = wedstrijd_service.bereken_gemiddeldes(wedstrijden)
+    print(f"\nTotaal ({len(wedstrijden)} wedstrijden): {punten:.1f} punten, "
+          f"{assists:.1f} assists, {rebounds:.1f} rebounds")
+
+    groepen = wedstrijd_service.groepeer_per_tegenstander(wedstrijden)
+    for naam, lijst in groepen.items():
+        punten, assists, rebounds = wedstrijd_service.bereken_gemiddeldes(lijst)
+        print(f"  {naam} ({len(lijst)}x): {punten:.1f} punten, "
+              f"{assists:.1f} assists, {rebounds:.1f} rebounds")
+
+
 def start():
     while True:
         print("\n=== Basket Tracker ===")
         print("1. Wedstrijd toevoegen")
+        print("2. Gemiddeldes tonen")
         print("0. Stoppen")
         keuze = input("Keuze: ").strip()
 
         try:
             if keuze == "1":
                 toevoegen()
+            elif keuze == "2":
+                toon_gemiddeldes()
             elif keuze == "0":
                 break
             else:
                 print("Ongeldige keuze.")
         except sqlite3.Error as e:
             print(f"Database fout: {e}")
+

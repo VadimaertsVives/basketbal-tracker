@@ -12,3 +12,21 @@ def geef_tegenstander(naam):
 def nieuwe_wedstrijd(datum, naam, punten, assists, rebounds):
     tegenstander = geef_tegenstander(naam)
     database.voeg_wedstrijd_toe(datum, tegenstander.id, punten, assists, rebounds)
+
+
+def bereken_gemiddeldes(wedstrijden):
+    aantal = len(wedstrijden)
+    punten = sum([w.punten for w in wedstrijden]) / aantal
+    assists = sum([w.assists for w in wedstrijden]) / aantal
+    rebounds = sum([w.rebounds for w in wedstrijden]) / aantal
+    return punten, assists, rebounds
+
+
+def groepeer_per_tegenstander(wedstrijden):
+    groepen = {}
+    for w in wedstrijden:
+        naam = w.tegenstander.naam
+        if naam not in groepen:
+            groepen[naam] = []
+        groepen[naam].append(w)
+    return groepen
