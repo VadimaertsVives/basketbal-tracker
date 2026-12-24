@@ -1,0 +1,14 @@
+from data_layer import database
+
+
+def geef_tegenstander(naam):
+    tegenstander = database.zoek_tegenstander(naam)
+    if tegenstander is None:
+        database.voeg_tegenstander_toe(naam)
+        tegenstander = database.zoek_tegenstander(naam)
+    return tegenstander
+
+
+def nieuwe_wedstrijd(datum, naam, punten, assists, rebounds):
+    tegenstander = geef_tegenstander(naam)
+    database.voeg_wedstrijd_toe(datum, tegenstander.id, punten, assists, rebounds)
