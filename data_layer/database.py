@@ -80,3 +80,15 @@ def haal_wedstrijden():
         wedstrijden.append(Wedstrijd(id, datum, tegenstanders[tegenstander_id],
                                      punten, assists, rebounds))
     return wedstrijden
+
+
+def wijzig_wedstrijd(wedstrijd):
+    conn = sqlite3.connect(settings.DB_PAD)
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE wedstrijden SET datum = ?, tegenstander_id = ?, punten = ?, "
+        "assists = ?, rebounds = ? WHERE id = ?",
+        (wedstrijd.datum.strftime("%Y-%m-%d"), wedstrijd.tegenstander.id,
+         wedstrijd.punten, wedstrijd.assists, wedstrijd.rebounds, wedstrijd.id))
+    conn.commit()
+    conn.close()
