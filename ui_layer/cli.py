@@ -86,12 +86,18 @@ def aanpassen():
     print(f"Aangepast: {w}")
 
 
+def exporteren():
+    bestand = wedstrijd_service.exporteer_csv()
+    print(f"Rapport opgeslagen in {bestand}")
+
+
 def start():
     while True:
         print("\n=== Basket Tracker ===")
         print("1. Wedstrijd toevoegen")
         print("2. Gemiddeldes tonen")
         print("3. Wedstrijd aanpassen")
+        print("4. Exporteren naar CSV")
         print("0. Stoppen")
         keuze = input("Keuze: ").strip()
 
@@ -102,9 +108,14 @@ def start():
                 toon_gemiddeldes()
             elif keuze == "3":
                 aanpassen()
+            elif keuze == "4":
+                exporteren()
             elif keuze == "0":
                 break
             else:
                 print("Ongeldige keuze.")
         except sqlite3.Error as e:
             print(f"Database fout: {e}")
+        except PermissionError:
+            print("Sluit eerst het CSV-bestand in Excel.")
+

@@ -1,5 +1,7 @@
-from data_layer import database
+import csv
 
+import settings
+from data_layer import database
 
 def geef_tegenstander(naam):
     tegenstander = database.zoek_tegenstander(naam)
@@ -30,3 +32,15 @@ def groepeer_per_tegenstander(wedstrijden):
             groepen[naam] = []
         groepen[naam].append(w)
     return groepen
+
+
+def exporteer_csv():
+    settings.RAPPORT_MAP.mkdir(exist_ok=True)
+    bestand = settings.RAPPORT_MAP / "wedstrijden.csv"
+    with open(bestand, "w", newline="") as f:
+        writer = csv.writer(f, delimiter=";")
+        writer.writerow(["datum", "tegenstander", "punten", "assists", "rebounds"])
+        for w in database.haal_wedstrijden():
+            writer.writerow([w.datum.strftime("%d/%m/%Y"), w.tegenstander.naam,
+                             w.punten, w.assists, w.rebounds])
+    return bestand
